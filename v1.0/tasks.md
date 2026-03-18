@@ -195,10 +195,10 @@
 - [x] **2.1.6** `oxide make:usecase <name>` を実装
   - UseCase の雛形を生成
 
-- [ ] **2.1.7** `oxide make:migration <name>` を実装（任意・後回し可）
+- [x] **2.1.7** `oxide make:migration <name>` を実装（任意・後回し可）
   - SQL マイグレーションファイルの生成
 
-- [ ] **2.1.8** `oxide make:resource <name>` を実装（任意・後回し可）
+- [x] **2.1.8** `oxide make:resource <name>` を実装（任意・後回し可）
   - 上記をまとめて一括生成
 
 ### 2.2 Phase 2 完了確認
@@ -227,5 +227,5 @@
 |-------|-------------|-----------|
 | Phase 0（構成・リネーム） | 9 | 9 |
 | Phase 1 | 19 | 20 |
-| Phase 2 | 8 | 10 |
+| Phase 2 | 10 | 10 |
 | Phase 3 | 0 | 3 |

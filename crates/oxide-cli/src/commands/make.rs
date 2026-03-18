@@ -125,7 +125,10 @@ fn make_resource(name: &str) -> Result<(), String> {
     make_repository(name)?;
     make_usecase(name)?;
     make_controller(name, "basic")?;
-    println!("✓ Created resource '{}' (entity, repository, usecase, controller)", name);
+    // リソース名に対応するテーブル作成マイグレーションも生成
+    let migration_name = format!("create_{}s", name);
+    make_migration(&migration_name)?;
+    println!("✓ Created resource '{}' (entity, repository, usecase, controller, migration)", name);
     Ok(())
 }
 
