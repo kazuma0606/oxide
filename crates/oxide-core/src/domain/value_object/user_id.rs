@@ -22,3 +22,20 @@ impl fmt::Display for UserId {
         write!(f, "{}", self.0)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_user_id_new() {
+        let id = UserId::new("user-123".to_string());
+        assert_eq!(id.value(), "user-123");
+    }
+
+    #[test]
+    fn test_user_id_display() {
+        let id = UserId::new("user-456".to_string());
+        assert_eq!(format!("{}", id), "user-456");
+    }
+}

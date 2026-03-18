@@ -5,16 +5,24 @@
 use oxide_core::infrastructure::config::app_config::AppConfig;
 use oxide_core::infrastructure::web::run::run;
 
+fn load_dotenv() {
+    if let Ok(path) = std::env::var("DOTENV_PATH") {
+        let _ = dotenvy::from_path(path);
+        return;
+    }
+    if let Ok(cwd) = std::env::current_dir() {
+        let env_path = cwd.join(".env");
+        let _ = dotenvy::from_path(env_path);
+    } else {
+        let _ = dotenvy::from_path(".env");
+    }
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    let dotenv_result = dotenvy::from_path("C:/Users/yoshi/rusted-ca/rusted-ca/.env");
-    println!("DEBUG: dotenvy result = {:?}", dotenv_result);
+    load_dotenv();
 
-    for (key, value) in std::env::vars() {
-        println!("ENV: {} = {}", key, value);
-    }
-
-    println!("🚀 クリーンアーキテクチャ + CQRS + DIコンテナのWebサーバーを起動します");
+    println!("🚀 Oxide - クリーンアーキテクチャ + CQRS + DIコンテナのWebサーバーを起動します");
     println!("📋 実装内容:");
     println!("  - ドメイン層: エンティティ、バリューオブジェクト、リポジトリインターフェース");
     println!("  - アプリケーション層: ユースケース、DTO、コマンド/クエリ分離");

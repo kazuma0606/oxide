@@ -7,7 +7,7 @@ use oxide_core::domain::value_object::password::Password;
 use oxide_core::domain::value_object::phone::Phone;
 use oxide_core::domain::value_object::user_id::UserId;
 use oxide_core::domain::value_object::user_name::UserName;
-use oxide_core::shared::error::domain_error::DomainError;
+use oxide_core::domain::error::DomainError;
 
 #[test]
 fn test_user_creation_success() {

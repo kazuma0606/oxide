@@ -1,6 +1,6 @@
 // src/shared/application_error.rs
 
-use super::domain_error::DomainError;
+use crate::domain::error::DomainError;
 use super::infrastructure_error::InfrastructureError;
 use thiserror::Error;
 

@@ -11,7 +11,7 @@
 use axum::Router;
 use dotenvy::dotenv;
 use reqwest::StatusCode;
-use oxide_core::infrastructure::config::app_config::DiscordConfig;
+use oxide_core::shared::config::DiscordConfig;
 use oxide_core::infrastructure::di::container::DIContainer;
 use oxide_core::presentation::router::app_router::create_app_router;
 use serde_json::json;

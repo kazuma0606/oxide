@@ -2,7 +2,7 @@
 // Email バリューオブジェクト
 // 2025/7/8
 
-use crate::shared::error::domain_error::{DomainError, DomainResult};
+use crate::domain::error::{DomainError, DomainResult};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Email(pub String);
@@ -30,5 +30,34 @@ impl Email {
 
     pub fn value(&self) -> &str {
         &self.0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_email_success() {
+        let email = Email::new("user@example.com".to_string()).unwrap();
+        assert_eq!(email.value(), "user@example.com");
+    }
+
+    #[test]
+    fn test_email_empty() {
+        let result = Email::new("".to_string());
+        assert!(matches!(result, Err(DomainError::InvalidEmail { .. })));
+    }
+
+    #[test]
+    fn test_email_invalid_format_no_at() {
+        let result = Email::new("invalid-email.com".to_string());
+        assert!(matches!(result, Err(DomainError::InvalidEmail { .. })));
+    }
+
+    #[test]
+    fn test_email_invalid_format_no_dot() {
+        let result = Email::new("user@example".to_string());
+        assert!(matches!(result, Err(DomainError::InvalidEmail { .. })));
     }
 }

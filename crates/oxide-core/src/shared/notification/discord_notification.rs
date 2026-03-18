@@ -10,7 +10,7 @@ use serde_json::json;
 use std::sync::Arc;
 use tokio::time::timeout;
 
-use crate::infrastructure::config::app_config::DiscordConfig;
+use crate::shared::config::DiscordConfig;
 
 /// Discord通知の色定義
 pub const DISCORD_COLORS: DiscordColors = DiscordColors {

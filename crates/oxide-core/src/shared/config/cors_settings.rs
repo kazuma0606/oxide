@@ -1,3 +1,6 @@
+// shared/config/cors_settings.rs
+// CORS設定（Shared に配置して Infrastructure への逆依存を解消）
+
 use axum::http::{HeaderName, Method};
 
 pub fn allowed_origins() -> Vec<String> {

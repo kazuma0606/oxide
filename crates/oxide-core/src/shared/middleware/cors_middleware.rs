@@ -2,7 +2,7 @@
 // CORS設定
 // 2025/7/12
 
-use crate::infrastructure::utils::cors_settings;
+use crate::shared::config::cors_settings;
 use axum::http::HeaderValue;
 use tower_http::cors::CorsLayer;
 

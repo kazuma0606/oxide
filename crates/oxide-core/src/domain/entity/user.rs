@@ -6,7 +6,7 @@ use crate::domain::value_object::{
     birth_date::BirthDate, email::Email, password::Password, phone::Phone, user_id::UserId,
     user_name::UserName,
 };
-use crate::shared::error::domain_error::DomainResult;
+use crate::domain::error::DomainResult;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct User {
@@ -64,5 +64,37 @@ impl User {
 
     pub fn birth_date(&self) -> Option<&BirthDate> {
         self.birth_date.as_ref()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_user_new_success() {
+        let id = UserId::new("user-1".to_string());
+        let email = Email::new("user@example.com".to_string()).unwrap();
+        let name = UserName::new("John Doe".to_string()).unwrap();
+        let password = Password::new("SecurePass123!".to_string()).unwrap();
+        let user = User::new(id, email, name, password, None, None);
+        assert!(user.is_ok());
+        let user = user.unwrap();
+        assert_eq!(user.get_id().value(), "user-1");
+        assert_eq!(user.email().value(), "user@example.com");
+        assert_eq!(user.name().value(), "John Doe");
+    }
+
+    #[test]
+    fn test_user_with_optional_fields() {
+        let id = UserId::new("user-2".to_string());
+        let email = Email::new("test@example.com".to_string()).unwrap();
+        let name = UserName::new("Jane Doe".to_string()).unwrap();
+        let password = Password::new("Password123!".to_string()).unwrap();
+        let phone = Some(Phone::new("+81-90-1111-2222".to_string()).unwrap());
+        let birth_date = Some(BirthDate::new("1995-05-15".to_string()).unwrap());
+        let user = User::new(id, email, name, password, phone, birth_date).unwrap();
+        assert_eq!(user.phone().unwrap().value(), "+81-90-1111-2222");
+        assert_eq!(user.birth_date().unwrap().value(), "1995-05-15");
     }
 }

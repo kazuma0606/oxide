@@ -2,7 +2,8 @@
 // DIコンテナ - CQRS対応
 // 2025/7/8
 
-use crate::domain::service::id_generator::{IdGeneratorInterface, UuidGenerator};
+use crate::domain::service::id_generator::IdGeneratorInterface;
+use crate::infrastructure::utils::uuid_generator::UuidGenerator;
 use crate::domain::value_object::user_id::UserId;
 use crate::infrastructure::database::sqlite_connection::SqliteConnection;
 use crate::infrastructure::repository::sqlite_user_command_repository::SqliteUserCommandRepository;

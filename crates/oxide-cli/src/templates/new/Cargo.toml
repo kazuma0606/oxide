@@ -1,0 +1,11 @@
+[package]
+name = "{{app_name}}"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+oxide-core = { path = "../crates/oxide-core" }
+tokio = { version = "1.0", features = ["full"] }
+dotenvy = "0.15"

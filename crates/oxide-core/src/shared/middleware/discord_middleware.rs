@@ -1,4 +1,4 @@
-use crate::infrastructure::config::app_config::DiscordConfig;
+use crate::shared::config::DiscordConfig;
 use crate::shared::notification::discord_notification::{notify_app_startup, notify_error};
 use axum::{
     body::Body,
